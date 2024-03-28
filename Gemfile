@@ -41,7 +41,7 @@ gem 'authority'
 gem 'devise'
 gem 'devise_ldap_authenticatable'
 gem 'net-ldap'
-gem 'omniauth', '>= 0.2.2'
+gem 'omniauth', '>= 1.3.2'
 gem 'rolify'
 #################################
 
