@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  root to: "orders#index"
+  resources :orders
   # devise_for :users
   devise_for :users, skip: [ :sessions ]
   devise_scope :user do
