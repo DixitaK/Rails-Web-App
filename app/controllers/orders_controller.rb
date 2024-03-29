@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# app > controllers
 class OrdersController < ApplicationController
   before_action :set_order, only: %i[ show edit update destroy ]
 
@@ -65,6 +68,6 @@ class OrdersController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def order_params
-      params.fetch(:order, {})
+      params.require(:order).permit(:order_type, :name)
     end
 end
