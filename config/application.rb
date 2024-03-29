@@ -17,6 +17,14 @@ module RailsWebApp
     # in config/environments, which are processed later.
     #
     # config.time_zone = "Central Time (US & Canada)"
-    # config.eager_load_paths << Rails.root.join("extras")
+    config.to_prepare do
+      # Configure single controller layout
+      Devise::SessionsController.layout "login"
+    end
+
+    # config.datafile = config_for(:datafile)
+    # config.elastic = config_for(:elastic)
+    config.eager_load_paths << Rails.root.join('presenters')
+    config.eager_load_paths << Rails.root.join('lib')
   end
 end
