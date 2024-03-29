@@ -12,4 +12,10 @@ class ApplicationAuthorizer < Authority::Authorizer
     # considered forbidden.
     false
   end
+
+  private
+
+  def owner?(user, **opts)
+    user.has_role?(:owner, resource)
+  end
 end

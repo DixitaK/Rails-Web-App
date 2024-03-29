@@ -19,4 +19,10 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:account_update,
                                       keys: %i[email password password_confirmation username name department])
   end
+
+  # role & auth
+  def authority_forbidden(error)
+    Authority.logger.warn(error.message)
+    redirect_to request.referrer.presence || root_path, :danger => t('not_auth')
+  end
 end
