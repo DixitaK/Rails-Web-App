@@ -73,15 +73,16 @@ class OrdersController < ApplicationController
   end
 
   private
-    def set_order
-      @order = Order.find(params[:id])
-    end
 
-    def order_params
-      params.require(:order).permit(:order_type, :name)
-    end
+  def set_order
+    @order = Order.find(params[:id])
+  end
+  
+  def set_order_permission
+    @order = Order.find(params[:order_id])
+  end
 
-    def set_order_permission
-      @order = Order.find(params[:order_id])
-    end
+  def order_params
+    params.require(:order).permit(:order_type, :name)
+  end
 end

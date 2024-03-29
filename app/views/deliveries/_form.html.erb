@@ -1,0 +1,35 @@
+<%= nested_form_for([@order, delivery], html: { class: 'event-container' }) do |f| %>
+  <%= f.hidden_field :order_id, value: @order.id %>
+  <div class="row">
+    <div class="col-md-6">
+      <fieldset>
+        <h3>Delivery Date <strong>*</strong></h3>
+        <p><%= t('post.date_sub') %></p>
+        <%= f.date_field :date, class: 'form-control', autofocus: true, autocomplete: 'off', placeholder: 'delivery#1' %>
+      </fieldset>
+    </div>
+    <div class="col-md-6">
+      <fieldset>
+        <h3>Delivery description <strong>*</strong></h3>
+        <p><%= t('delivery.description_sub') %></p>
+        <%= f.text_field :description, class: 'form-control', autocomplete: 'off', placeholder: 'description' %>
+      </fieldset>
+    </div>
+  </div>
+
+  <% if delivery.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(delivery.errors.count, "error") %> prohibited this delivery from being saved:</h2>
+
+      <ul>
+      <% delivery.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

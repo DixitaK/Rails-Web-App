@@ -1,0 +1,30 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Deliveries</h1>
+
+<div class="pull-right">
+  <%= link_to_if Delivery.creatable_by?(current_user, @order),
+                 icon('plus', '<strong>Create Delivery</strong>'),
+                 new_order_delivery_path(@order),
+                 class: 'btn btn-primary' do end %>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @deliveries.each do |delivery| %>
+      <tr>
+        <td><%= link_to 'Show', order_delivery_path(@order, delivery) %></td>
+        <td><%= link_to 'Edit', edit_order_delivery_path(@order, delivery) %></td>
+        <td><%= link_to 'Destroy', order_delivery_path(@order, delivery), method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
