@@ -2,11 +2,18 @@
 
 <h1>Orders</h1>
 
-<table class="table order-indexn-table">
+<div class="pull-right">
+  <%= link_to_if Order.creatable_by?(current_user),
+                 icon('plus', '<strong>Create Delivery</strong>'),
+                 new_order_path,
+                 class: 'btn btn-primary' do end %>
+</div>
+
+<table class="table order-index-table">
   <colgroup>
-    <col width="25%" style="background: #fafafa" />
-    <col width="15%" />
-    <col width="15%" />
+    <col width="20%" style="background: #fafafa" />
+    <col width="10%" />
+    <col width="10%" />
     <col width="15%" />
     <col width="15%" />
     <col width="15%" />
@@ -15,6 +22,7 @@
     <tr>
       <th>Keyname (#id)</th>
       <th class="center">Type</th>
+      <th class="center">Owner</th>
       <th class="center">Show</th>
       <th class="center">Edit</th>
       <th class="center">Delete</th>
@@ -28,6 +36,7 @@
       <tr>
         <td><%= order.name%></td>
         <td><%= order.order_type%></td>
+        <td><%= order.owner_fmt%></td>
         <td><%= link_to icon('eye'), order_path(order), class: 'label label-info', data: { toggle: 'modal', target: '#modal' }, remote: true%></td>
         <td><%= link_to icon('edit'), edit_order_path(order), class: 'label label-info'%></td>
         <td><%= link_to icon('trash-o', 'Delete'), order, method: :delete, data: { confirm: t('delete_confirm') },class: 'btn btn-danger actions-command-btn-item' %></td>
