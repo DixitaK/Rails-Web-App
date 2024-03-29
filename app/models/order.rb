@@ -2,4 +2,7 @@
 
 # app > models
 class Order < ApplicationRecord
+  # role
+  resourcify
+  include Authority::Abilities
 end
