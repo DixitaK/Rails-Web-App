@@ -70,12 +70,40 @@ class OrdersController < ApplicationController
     end
   end
 
+  # permission UI page
   def permission_policy
     pp @order
     authorize_action_for @order
     @users = User.at_who session[:username]
   end
 
+  # permission POST API
+  def permission
+    authorize_action_for @order
+    ActiveRecord::Base.transaction do
+      username = params[:username]
+      project_id = params[:order_id]
+      action = params[:control]
+      role = case params[:role]
+              when 'ROLE_ADMIN';    'admin'
+              when 'ROLE_OWNER';    'owner'
+              else 'none'
+            end
+
+      # get user
+      user = User.find_by(username:username)
+
+      # set role - add / remove
+      case action
+        when 'ADD'
+          user.add_role(role, Order.find(order_id))
+        when 'REMOVE'
+          user.remove_role(role, Order.find(order_id))
+        else nil
+      end
+    end
+  end
+ 
   private
 
   def set_order
@@ -88,5 +116,9 @@ class OrdersController < ApplicationController
 
   def order_params
     params.require(:order).permit(:order_type, :name)
+  end
+
+  def permission_params
+    params.permit(:username, :role, :control)
   end
 end
