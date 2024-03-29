@@ -45,6 +45,8 @@ gem 'jbuilder', '~> 2.5'
 gem 'bootstrap-sass', '3.3.6'
 gem 'font-awesome-rails'
 gem "nested_form"
+gem 'ransack'
+gem 'will_paginate', '>= 3.0.pre2'
 
 #################################
 gem 'authority'
@@ -55,7 +57,7 @@ gem 'omniauth', '>= 1.3.2'
 gem 'rolify'
 #################################
 
-gem "audited", "~> 4.6"
+gem "audited"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
