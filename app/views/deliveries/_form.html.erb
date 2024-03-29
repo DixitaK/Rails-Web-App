@@ -1,5 +1,7 @@
 <%= nested_form_for([@order, delivery], html: { class: 'event-container' }) do |f| %>
+
   <%= f.hidden_field :order_id, value: @order.id %>
+
   <div class="row">
     <div class="col-md-6">
       <fieldset>

@@ -7,7 +7,12 @@ Rails.application.routes.draw do
     get 'logout' => 'sessions#destroy', :as => :destory_user_session
   end
 
-  resources :orders do |order|
+  resources :orders do
     get :permission_policy
+
+    resources :deliveries do
+      member do
+      end
+    end
   end
 end

@@ -17,8 +17,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_03_29_105411) do
   create_table "deliveries", force: :cascade do |t|
     t.date "date", null: false
     t.string "description", default: "", null: false
+    t.bigint "order_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["date"], name: "index_deliveries_on_date", unique: true
+    t.index ["order_id"], name: "index_deliveries_on_order_id"
   end
 
   create_table "orders", force: :cascade do |t|
@@ -71,4 +74,5 @@ ActiveRecord::Schema[7.0].define(version: 2024_03_29_105411) do
     t.index ["user_id"], name: "index_users_roles_on_user_id"
   end
 
+  add_foreign_key "deliveries", "orders"
 end

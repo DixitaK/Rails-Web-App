@@ -32,11 +32,8 @@ class DeliveriesController < ApplicationController
 
     respond_to do |format|
       if @delivery.save
-
-        # add owner
         current_user.add_role(:owner, @event)
-
-        format.html { redirect_to order_delivery_path(@order, @delivery), notice: 'delivery was successfully created.' }
+        format.html { redirect_to order_delivery_path(@order, @delivery), notice: 'Delivery was successfully created.' }
         format.json { render :show, status: :created, location: @delivery }
       else
         format.html { render :new }
@@ -50,7 +47,7 @@ class DeliveriesController < ApplicationController
   def update
     respond_to do |format|
       if @delivery.update(delivery_params)
-        format.html { redirect_to order_delivery_url(@delivery), notice: 'delivery was successfully updated.' }
+        format.html { redirect_to order_delivery_url(@delivery), notice: 'Delivery was successfully updated.' }
         format.json { render :show, status: :ok, location: @delivery }
       else
         format.html { render :edit }
@@ -64,7 +61,7 @@ class DeliveriesController < ApplicationController
   def destroy
     @delivery.destroy
     respond_to do |format|
-      format.html { redirect_to deliverys_url, notice: 'delivery was successfully destroyed.' }
+      format.html { redirect_to deliverys_url, notice: 'Delivery was successfully destroyed.' }
       format.json { head :no_content }
     end
   end
