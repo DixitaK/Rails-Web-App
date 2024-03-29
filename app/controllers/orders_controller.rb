@@ -69,7 +69,7 @@ class OrdersController < ApplicationController
   def permission_policy
     pp @order
     authorize_action_for @order
-    @users = User.find_by(username: session[:username])
+    @users = User.at_who session[:username]
   end
 
   private
