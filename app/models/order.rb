@@ -6,7 +6,7 @@ class Order < ApplicationRecord
   include Authority::Abilities
   validates :name, presence: true, length: {minimum: 5}, uniqueness: true
   validates :order_type, presence: true
-  has_many :deliveries, dependent: :destroy
+  has_one :delivery, dependent: :destroy
   audited
 
   def self.ransackable_attributes(auth_object = nil)

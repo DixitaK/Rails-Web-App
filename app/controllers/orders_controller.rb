@@ -10,7 +10,7 @@ class OrdersController < ApplicationController
     @q = Order.ransack(params[:q])
     ids = @q.result.to_a.pluck(:id)
 
-    @orders = Order.where(id: ids).includes(:deliveries).paginate(page: params[:page], per_page:10)
+    @orders = Order.where(id: ids).includes(:delivery).paginate(page: params[:page], per_page:10)
   end
 
   # GET /orders/1 or /orders/1.json

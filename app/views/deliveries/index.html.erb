@@ -1,6 +1,6 @@
 <p id="notice"><%= notice %></p>
 
-<h1>Deliveries</h1>
+<h1>Delivery Details</h1>
 
 <div class="pull-right">
   <%= link_to_if Delivery.creatable_by?(current_user, @order),
@@ -19,19 +19,17 @@
   </thead>
 
   <tbody>
-    <% @deliveries.each do |delivery| %>
-      <tr>
-        <td><%= delivery.order_date %></td>
-        <td><%= delivery.description %></td>
-        <td>
-        <%= link_to icon('eye'), order_delivery_path(@order, delivery), class: 'label label-info' %>
-        <%= link_to icon('edit'), edit_order_delivery_path(@order, delivery), class: 'label label-info'%>
-        <%= link_to icon('trash-o'), order_delivery_path(@order, delivery),
-                    class: 'label label-danger',
-                    method: :delete, data: { confirm: 'Are you sure?' }%>
-      </td>
-      </tr>
-    <% end %>
+    <tr>
+      <td><%= @order.delivery.order_date %></td>
+      <td><%= @order.delivery.description %></td>
+      <td>
+      <%= link_to icon('eye'), order_delivery_path(@order, @order.delivery), class: 'label label-info' %>
+      <%= link_to icon('edit'), edit_order_delivery_path(@order, @order.delivery), class: 'label label-info'%>
+      <%= link_to icon('trash-o'), order_delivery_path(@order, @order.delivery),
+                  class: 'label label-danger',
+                  method: :delete, data: { confirm: 'Are you sure?' }%>
+    </td>
+    </tr>
   </tbody>
 </table>
 
