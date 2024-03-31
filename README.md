@@ -5,15 +5,15 @@ application up and running.
 
 Things you may want to cover:
 
-* Ruby version
+* Ruby version : `3.1.2`
 
-* System dependencies
+* System dependencies : Predefined Ruby and Rails Installation
 
-* Configuration
+* Configuration : `bundle install`
 
-* Database creation
+* Database creation : `rails db:create` ~> `rails db:migrate` | `rails db:setup`
 
-* Database initialization
+* Database initialization : `rails db:init`
 
 * How to run the test suite
 
