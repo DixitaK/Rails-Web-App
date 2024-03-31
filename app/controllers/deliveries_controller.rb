@@ -3,7 +3,7 @@
 # app > controllers
 class DeliveriesController < ApplicationController
   before_action :set_order
-  before_action :set_delivery only: [:show, :edit, :update, :destroy]
+  before_action :set_delivery, only: [:show, :edit, :update, :destroy]
 
   # GET /deliveries
   # GET /deliveries.json
@@ -47,7 +47,7 @@ class DeliveriesController < ApplicationController
   def update
     respond_to do |format|
       if @delivery.update(delivery_params)
-        format.html { redirect_to order_delivery_url(@delivery), notice: 'Delivery was successfully updated.' }
+        format.html { redirect_to order_delivery_url(@delivery, order_id: @delivery.order_id), notice: 'Delivery was successfully updated.' }
         format.json { render :show, status: :ok, location: @delivery }
       else
         format.html { render :edit }
@@ -61,22 +61,22 @@ class DeliveriesController < ApplicationController
   def destroy
     @delivery.destroy
     respond_to do |format|
-      format.html { redirect_to deliverys_url, notice: 'Delivery was successfully destroyed.' }
+      format.html { redirect_to order_deliveries_url, notice: 'Delivery was successfully destroyed.' }
       format.json { head :no_content }
     end
   end
 
   private
 
-    def set_delivery
-      @delivery = Delivery.find(params[:id])
-    end
+  def set_delivery
+    @delivery = Delivery.find(params[:id])
+  end
 
-    def set_order
-      @order = Order.find params[:order_id]
-    end
+  def set_order
+    @order = Order.find params[:order_id]
+  end
 
-    def delivery_params
-      params.require(:delivery).permit(:date, :description, :order_id)
-    end
+  def delivery_params
+    params.require(:delivery).permit(:order_date, :description, :order_id)
+  end
 end

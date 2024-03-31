@@ -2,5 +2,5 @@
 
 <%= render "show-body" %>
 
-<%= link_to 'Edit', edit_order_delivery_path(@delivery) %> |
+<%= link_to 'Edit', edit_order_delivery_path(@delivery, order_id: @order.id) %> |
 <%= link_to 'Back', order_deliveries_path %>

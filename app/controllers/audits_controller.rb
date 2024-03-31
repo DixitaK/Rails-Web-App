@@ -4,15 +4,13 @@
 class AuditsController < ApplicationController
   def index
     if !params[:order_id].nil?
-      return @audits = Order.find(params[:order_id])
-                         .audits
-                         .reorder(version: :desc)
-                         .order(id: :desc)
+      return @audits = Order.find(params[:order_id]).audits
+                         .reorder(version: :desc).order(id: :desc)
                          .paginate(:page => params[:page])
     end
 
     if !params[:delivery_id].nil?
-      return @audits = delivery.find(params[:delivery_id])
+      return @audits = Delivery.find(params[:delivery_id])
                          .audits
                          .reorder(version: :desc)
                          .order(id: :desc)
@@ -31,6 +29,6 @@ class AuditsController < ApplicationController
   private
 
   def audit_params
-    params.require(:audits).permit(:order_type, :name, :date, :description, :service)
+    params.require(:audits).permit(:order_type, :name, :order_date, :description, :service)
   end
 end

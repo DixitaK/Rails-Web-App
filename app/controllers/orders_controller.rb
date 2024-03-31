@@ -46,7 +46,7 @@ class OrdersController < ApplicationController
 
   # PATCH/PUT /orders/1 or /orders/1.json
   def update
-    authorize_action_for @project
+    authorize_action_for @order
 
     respond_to do |format|
       if @order.update(order_params)
@@ -61,7 +61,7 @@ class OrdersController < ApplicationController
 
   # DELETE /orders/1 or /orders/1.json
   def destroy
-    authorize_action_for @project
+    authorize_action_for @order
 
     @order.destroy
     respond_to do |format|
@@ -82,7 +82,7 @@ class OrdersController < ApplicationController
     authorize_action_for @order
     ActiveRecord::Base.transaction do
       username = params[:username]
-      project_id = params[:order_id]
+      order_id = params[:order_id]
       action = params[:control]
       role = case params[:role]
               when 'ROLE_ADMIN';    'admin'

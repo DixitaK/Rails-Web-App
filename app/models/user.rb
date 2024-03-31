@@ -20,12 +20,12 @@ class User < ApplicationRecord
     has_role?(:admin)
   end
 
-  def has_role_project_owner?(project)
-    has_role?(:owner, project)
+  def has_role_order_owner?(order)
+    has_role?(:owner, order)
   end
 
   def self.at_who dnum = nil
-    all.order("username = '#{dnum}' DESC").each_with_object([]) do |item, ary|
+    all.order(Arel.sql("username = '#{dnum}' DESC")).each_with_object([]) do |item, ary|
       next if item.username.nil?
       text = "#{item.username} / #{item.name} / #{item.email}"
       val = "#{item.username}"

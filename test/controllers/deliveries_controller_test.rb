@@ -2,11 +2,11 @@ require 'test_helper'
 
 class DeliveriesControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @delivery = deliverys(:one)
+    @delivery = deliveries(:one)
   end
 
   test "should get index" do
-    get deliverys_url
+    get order_deliveries_url
     assert_response :success
   end
 
@@ -17,7 +17,7 @@ class DeliveriesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create delivery" do
     assert_difference('delivery.count') do
-      delivery deliverys_url, params: { delivery: {  } }
+      delivery deliveries_url, params: { delivery: {  } }
     end
 
     assert_redirected_to delivery_url(delivery.last)
@@ -43,6 +43,6 @@ class DeliveriesControllerTest < ActionDispatch::IntegrationTest
       delete delivery_url(@delivery)
     end
 
-    assert_redirected_to deliverys_url
+    assert_redirected_to deliveries_url
   end
 end

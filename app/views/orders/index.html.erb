@@ -4,7 +4,7 @@
 
 <div class="pull-right">
   <%= link_to_if Order.creatable_by?(current_user),
-                 icon('plus', '<strong>Create Delivery</strong>'),
+                 icon('plus', '<strong>Create Order</strong>'),
                  new_order_path,
                  class: 'btn btn-primary' do end %>
 </div>
@@ -33,7 +33,6 @@
 <!-- END search & paging -->
 
 <!--index . the list-->
-
 <table class="table order-index-table">
   <colgroup>
     <col width="20%" style="background: #fafafa" />
@@ -44,44 +43,58 @@
     <col width="15%" />
   </colgroup>
   <thead>
-    <tr>
-      <th>Keyname (#id)</th>
-      <th class="center">Type</th>
-      <th class="center">Owner</th>
-      <th class="center">Show / Edit / Delete</th>
-      <th class="center">Auth & Role</th>
-      <th class="center">Audit(Modified)</th>
-    </tr>
+  <tr>
+    <th>Name (#id)</th>
+    <th class="center">Type</th>
+    <th class="center">Owner</th>
+    <th class="center">Show / Edit / Delete</th>
+    <th class="center">Auth & Role</th>
+    <th class="center">Audit(Modified)</th>
+  </tr>
   </thead>
 
   <tbody>
     <% @orders.each do |ord| %>
-      <% order = OrderPresenter.new ord %>
+    <% order = OrderPresenter.new ord %>
       <tr>
-        <td><%= order.name%></td>
+        <!--name info-->
+        <td>
+          <%= link_to order.name,
+                      order_deliveries_path(order),
+                      class: 'order-name',
+                      data: { toggle: 'tooltip', placement: 'right' },
+                      title: "Delivery list Go to page" %>
+        </td>
         <td><%= order.order_type%></td>
+
         <!--Owner-->
         <td><%= order.owner_fmt%></td>
         <!--END Owner-->
 
         <!--Actions-->
         <td>
-          <%= link_to icon('eye'), project_path(project), class: 'label label-info', data: { toggle: 'modal', target: '#modal' }, remote: true%>
-          <%= link_to icon('edit'), edit_project_path(project), class: 'label label-info'%>
-          <%= link_to icon('trash-o', 'Delete'), project, class: 'label label-danger', method: :delete, data: { confirm: t('delete_confirm') }%>
+          <%= link_to icon('eye'), order_path(order),
+                      class: 'label label-info',
+                      data: { toggle: 'modal', target: '#modal' }, remote: true%>
+          <%= link_to icon('edit'), edit_order_path(order),
+                      class: 'label label-info'%>
+          <%= link_to icon('trash-o'), order,
+                      class: 'label label-danger',
+                      method: :delete, data: { confirm: t('delete_confirm') }%>
         </td>
         <!--END Actions-->
+
         <!--Authority & Role-->
         <td>
-          <%= link_to icon('users'), project_permission_policy_path(project),
+          <%= link_to icon('users'), order_permission_policy_path(order),
                       class: 'label label-success'%>
         </td>
         <!--END Authority & Role-->
 
         <!--Audit(Modified)-->
         <td class="center actions">
-          <%= link_to project.audit_modified_fmt,
-                      audits_path(:project_id => project.id),
+          <%= link_to order.audit_modified_fmt,
+                      audits_path(:order_id => order.id),
                       data: { toggle: 'modal', target: '#audits' },
                       remote: true %>
         </td>
@@ -90,17 +103,16 @@
     <% end %>
   </tbody>
 </table>
-
+<!--END index . the list-->
 <br>
-
-<%= link_to "New order", new_order_path %>
 
 <!-- Modal -->
 <%= render partial: 'shared/modal', locals: {
   header_style: 'bg-gradient-3'
 } %>
+
 <%= render partial: 'shared/modal', locals: {
   id: 'audits',
   header_style: 'bg-gradient-3',
   width: 'style=width:85%'
-}%>
+} %>

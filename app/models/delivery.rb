@@ -5,7 +5,7 @@ class Delivery < ApplicationRecord
   resourcify
   include Authority::Abilities
   belongs_to :order
-  validates :date, presence: true, uniqueness: true
+  validates :order_date, presence: true, uniqueness: true
   audited
   has_associated_audits
 end

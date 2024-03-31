@@ -18,5 +18,5 @@ Rails.application.routes.draw do
 
   resources :audits
   # API
-  post 'projects/permission' => 'projects#permission'
+  post 'orders/permission' => 'orders#permission'
 end
