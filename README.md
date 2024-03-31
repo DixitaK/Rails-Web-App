@@ -1,24 +1,38 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+* Prerequisites necessary to get the application setup
 
-Things you may want to cover:
+1. Ruby version : `3.1.2`
 
-* Ruby version
+2. System dependencies : Predefined Ruby and Rails Installation
 
-* System dependencies
+3. Configuration : `bundle install`
 
-* Configuration
+4. Database creation : `rails db:create` ~> `rails db:migrate` _or_ `rails db:setup`
 
-* Database creation
+5. Database initialization : `rails db:init`
 
-* Database initialization
+___ __________________ ______________ _____________________________ ________ ___
 
-* How to run the test suite
+* STEPS to be performed before starting application
 
-* Services (job queues, cache servers, search engines, etc.)
+1. Add `database.yml` in config folder with postgres db configurations
 
-* Deployment instructions
+2. Bundle the latest gemfile for installing dependencies
 
-* ...
+3. `rails db:seed` for data configuration
+
+4. Then finally, `rails s` for starting a server
+
+5. To assign  _Admin_ role to any regeistered user ,use this following command
+
+   ```User.find_by(username: '_input_value_').add_role :admin```
+
+   By default Role will be _Guest_ who cannot create/add Order or Delivery entries. Only Admin has that privilege.
+
+
+...
+
+_NOTE:_ If you've executed seeds, you can use this credentials for accessing the system as an admin_
+
+_username_: "System admin", _password_: "Admin@123" 
