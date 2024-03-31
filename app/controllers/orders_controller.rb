@@ -73,7 +73,7 @@ class OrdersController < ApplicationController
   # permission UI page
   def permission_policy
     pp @order
-    authorize_action_for @order
+    # authorize_action_for @order
     @users = User.at_who session[:username]
   end
 
